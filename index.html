@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#d71920" />
+  <meta name="description" content="Partner Development Series workstyle quiz inspired by the H-E-B family of brands." />
+  <meta property="og:title" content="What's Your H-E-B Family Work Style?" />
+  <meta property="og:description" content="Six questions. Five H-E-B family matches. One checkout receipt." />
+  <title>What's Your H-E-B Family Work Style?</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <header class="site-header">
+      <a class="brand-mark" href="#" aria-label="Return to quiz start">
+        <span class="pds-badge">PDS</span>
+        <span class="brand-copy">WORKSTYLE CHECKOUT</span>
+      </a>
+      <div class="header-meta">PARTNER DEVELOPMENT SERIES QUIZ</div>
+    </header>
+
+    <section class="screen hero-screen is-active" data-screen="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="kicker">6 QUESTIONS <span>•</span> 5 MATCHES <span>•</span> ABOUT 60 SECONDS</p>
+        <h1 id="heroTitle">Which <span class="red-word">H-E-B family</span><br />work style fits you?</h1>
+        <p class="hero-lede">Pick the answers that sound most like you. At the end, your work style checks out as one of five H-E-B family matches—with a strength, a growth edge, and your own printed receipt.</p>
+
+        <button class="primary-button" id="startButton" type="button">
+          <span>START THE QUIZ</span>
+          <span class="button-icon" aria-hidden="true">→</span>
+        </button>
+
+        <div class="format-strip" aria-label="Possible quiz matches">
+          <span>H-E-B</span>
+          <span>Central Market</span>
+          <span>Joe V's</span>
+          <span>Mi Tienda</span>
+          <span>Favor</span>
+        </div>
+      </div>
+
+      <div class="checkout-scene" aria-hidden="true">
+        <div class="terminal-shadow"></div>
+        <div class="checkout-terminal">
+          <div class="terminal-cap">
+            <span>PARTNER CHECKOUT</span>
+            <span class="status-light"></span>
+          </div>
+
+          <div class="screen-bezel">
+            <div class="terminal-screen-ui">
+              <div class="terminal-status">
+                <span>WORKSTYLE / SELF CHECKOUT</span>
+                <strong>READY</strong>
+              </div>
+              <p class="terminal-hello">HELLO, PARTNER.</p>
+              <p class="terminal-prompt">READY TO<br />CHECK OUT<br />YOUR STYLE?</p>
+              <div class="terminal-metrics">
+                <div><b>06</b><span>QUESTIONS</span></div>
+                <div><b>05</b><span>MATCHES</span></div>
+              </div>
+              <div class="terminal-scan-copy"><span class="scan-dot"></span> TAP START TO BEGIN</div>
+            </div>
+          </div>
+
+          <div class="hardware-deck">
+            <div class="scanner-bed">
+              <div class="hardware-label">BARCODE SCANNER</div>
+              <div class="scanner-glass"><span class="scan-laser"></span></div>
+            </div>
+            <div class="receipt-module">
+              <div class="hardware-label">RECEIPT</div>
+              <div class="receipt-slot"></div>
+              <div class="preview-receipt">
+                <span class="receipt-teeth top"></span>
+                <div class="receipt-center strong">PDS WORKSTYLE</div>
+                <div class="receipt-rule"></div>
+                <div class="receipt-line"><span>QUESTIONS</span><b>06</b></div>
+                <div class="receipt-line"><span>MATCHES</span><b>05</b></div>
+                <div class="receipt-rule dotted"></div>
+                <div class="mini-barcode"></div>
+                <div class="receipt-center tiny">YOUR RESULT PRINTS HERE</div>
+                <span class="receipt-teeth bottom"></span>
+              </div>
+            </div>
+          </div>
+          <div class="terminal-neck"></div>
+          <div class="terminal-foot"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen quiz-screen" data-screen="quiz" aria-labelledby="questionText">
+      <div class="quiz-progress-row">
+        <div class="question-count"><span id="questionCounter">01</span><small>/ 06</small></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="quiz-label">WORKSTYLE CHECKOUT</div>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="question-panel">
+          <p class="question-eyebrow" id="questionTag">QUESTION 01</p>
+          <h2 id="questionText">The shift gets busy all at once. What do you usually do first?</h2>
+          <p class="question-hint">Go with the answer you'd actually do—not the one that sounds best.</p>
+        </div>
+        <div class="answers-panel" id="answersPane"></div>
+      </div>
+    </section>
+
+    <section class="screen result-screen" data-screen="result" aria-labelledby="resultName">
+      <div class="result-banner">
+        <div>
+          <p>CHECKOUT COMPLETE</p>
+          <h2 id="resultName">H-E-B</h2>
+        </div>
+        <div class="match-stamp" id="matchStamp">
+          <span>YOUR MATCH</span>
+          <strong id="resultIndex">01 / 05</strong>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <article class="profile-panel">
+          <div class="profile-topline">
+            <div>
+              <span class="profile-label">WORKSTYLE PROFILE</span>
+              <h3 id="resultArchetype">The All-Around Ace</h3>
+            </div>
+            <div class="strength-chip" id="resultStrength">ADAPTABILITY</div>
+          </div>
+
+          <p class="result-summary" id="resultSummary"></p>
+
+          <div class="profile-sections">
+            <section>
+              <span class="section-number">01</span>
+              <div><h4>WHAT YOU BRING</h4><p id="resultTeamValue"></p></div>
+            </section>
+            <section>
+              <span class="section-number">02</span>
+              <div><h4>WATCH FOR</h4><p id="resultGrowth"></p></div>
+            </section>
+            <section class="challenge-section">
+              <span class="section-number">03</span>
+              <div><h4>YOUR NEXT-SHIFT CHALLENGE</h4><p id="resultChallenge"></p></div>
+            </section>
+          </div>
+        </article>
+
+        <aside class="receipt-machine" aria-label="Your result receipt">
+          <div class="printer-top">
+            <span>RESULT RECEIPT</span>
+            <span class="printer-light"></span>
+          </div>
+          <div class="printer-mouth"><span></span></div>
+          <div class="result-receipt" id="resultReceipt">
+            <span class="receipt-teeth top"></span>
+            <div class="receipt-center receipt-title">PDS WORKSTYLE CHECKOUT</div>
+            <div class="receipt-center tiny">PARTNER DEVELOPMENT SERIES</div>
+            <div class="receipt-rule"></div>
+            <div class="receipt-line"><span>MATCH</span><b id="receiptMatch">H-E-B</b></div>
+            <div class="receipt-line"><span>TYPE</span><b id="receiptArchetype">ALL-AROUND ACE</b></div>
+            <div class="receipt-line"><span>STRENGTH</span><b id="receiptStrength">ADAPTABILITY</b></div>
+            <div class="receipt-rule dotted"></div>
+            <p class="receipt-copy" id="receiptCopy"></p>
+            <div class="receipt-rule dotted"></div>
+            <div class="receipt-line"><span>CHECKOUT</span><b>COMPLETE</b></div>
+            <div class="receipt-line"><span>CODE</span><b id="receiptCode">WS-000</b></div>
+            <div class="receipt-rule"></div>
+            <div class="big-barcode"></div>
+            <div class="receipt-center tiny">THANKS FOR CHECKING OUT YOUR WORK STYLE</div>
+            <span class="receipt-teeth bottom"></span>
+          </div>
+        </aside>
+      </div>
+
+      <button class="secondary-button" id="restartButton" type="button">
+        <span>TAKE IT AGAIN</span><span aria-hidden="true">↻</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
